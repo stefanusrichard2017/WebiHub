@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" onclick="showPage('home'); return false;">
+        <span class="brand-mark">W</span><span>Webi<span class="brand-accent">Hub</span></span>
+      </a>
+      <nav class="main-nav">
+        <a href="#events" onclick="showPage('home')">Jelajahi</a>
+        <a href="#about" onclick="showPage('home')">Tentang</a>
+        <button class="nav-outline" onclick="showPage('organizer')">Ajukan Kegiatan</button>
+        <button class="nav-admin" onclick="showPage('admin')">Admin</button>
+      </nav>
+      <button class="mobile-menu" onclick="document.querySelector('.main-nav').classList.toggle('open')">☰</button>
+    </header>
+
+    <main id="homePage">
+      <section class="hero">
+        <div class="hero-content">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> RUANG BELAJAR TANPA BATAS</div>
+          <h1>Temukan ilmu baru.<br><span>Perluas peluangmu.</span></h1>
+          <p>Jelajahi webinar, seminar, dan pelatihan pilihan dari berbagai bidang. Belajar hal baru, bertemu orang hebat, dan kembangkan potensimu bersama WebiHub.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#events">Jelajahi Kegiatan <span>→</span></a>
+            <button class="btn btn-light" onclick="showPage('organizer')">Jadi Penyelenggara</button>
+          </div>
+          <div class="hero-note"><span class="note-avatars">W</span> Satu platform untuk berbagai kesempatan belajar</div>
+        </div>
+        <div class="hero-art">
+          <div class="art-glow"></div>
+          <div class="art-card card-back"><span class="mini-label">LEARN · CONNECT · GROW</span><div class="art-lines"></div></div>
+          <div class="art-card card-front">
+            <div class="live-pill"><i></i> UPCOMING SESSION</div>
+            <div class="art-symbol">✳</div>
+            <div class="art-title">Your next<br>big idea starts here.</div>
+            <div class="art-footer"><span>WEBIHUB COMMUNITY</span><span>↗</span></div>
+          </div>
+          <div class="floating-tag tag-one">✦ Learn something new</div>
+          <div class="floating-tag tag-two">＋ Grow your network</div>
+        </div>
+      </section>
+
+      <section class="stats-strip">
+        <div><strong>01</strong><span>Temukan kegiatan</span></div>
+        <div><strong>02</strong><span>Daftar dengan mudah</span></div>
+        <div><strong>03</strong><span>Kembangkan kemampuan</span></div>
+      </section>
+
+      <section class="section events-section" id="events">
+        <div class="section-heading">
+          <div><div class="eyebrow">PILIHAN UNTUKMU</div><h2>Jelajahi kegiatan</h2><p>Temukan sesi yang sesuai dengan minat dan tujuanmu.</p></div>
+          <div class="search-wrap"><span>⌕</span><input id="searchInput" placeholder="Cari webinar..." oninput="renderEvents()"></div>
+        </div>
+        <div class="category-row" id="categoryFilters"></div>
+        <div class="event-grid" id="eventGrid"><div class="loading">Memuat kegiatan...</div></div>
+      </section>
+
+      <section class="organizer-banner" id="about">
+        <div><div class="eyebrow light-eyebrow">PUNYA IDE KEGIATAN?</div><h2>Wujudkan acara inspiratif<br>bersama WebiHub.</h2><p>Jangkau peserta yang tepat dan bantu lebih banyak orang mendapatkan pengalaman belajar.</p></div>
+        <button class="btn btn-white" onclick="showPage('organizer')">Ajukan sebagai penyelenggara <span>→</span></button>
+      </section>
+    </main>
+
+    <section class="subpage hidden" id="organizerPage">
+      <button class="back-link" onclick="showPage('home')">← Kembali ke beranda</button>
+      <div class="form-layout">
+        <div class="form-intro"><div class="eyebrow">PARTNER WITH WEBIHUB</div><h1>Bagikan ide.<br><span>Bangun kesempatan.</span></h1><p>Isi formulir berikut untuk mengajukan webinar, seminar, workshop, atau program pelatihan di WebiHub.</p><div class="form-perks"><div>✦ Jangkau audiens lebih luas</div><div>✦ Publikasikan kegiatanmu</div><div>✦ Kelola pendaftaran peserta</div></div></div>
+        <form class="form-card" id="organizerForm" onsubmit="submitOrganizer(event)">
+          <h2>Form pengajuan kegiatan</h2><p class="form-subtitle">Lengkapi informasi penyelenggara dan kegiatan.</p>
+          <label>Nama penyelenggara *</label><input name="name" required placeholder="Nama individu / organisasi">
+          <label>Email aktif *</label><input name="email" type="email" required placeholder="nama@email.com">
+          <label>Nomor WhatsApp *</label><input name="phone" required placeholder="08xxxxxxxxxx">
+          <label>Nama kegiatan *</label><input name="eventName" required placeholder="Contoh: Workshop UI/UX Design">
+          <label>Kategori *</label><select name="category" required><option value="">Pilih kategori</option><option>Teknologi</option><option>Bisnis & Marketing</option><option>Karier & Pengembangan Diri</option><option>Pendidikan</option><option>Data & Produktivitas</option><option>Lainnya</option></select>
+          <label>Rencana tanggal *</label><input name="date" type="date" required>
+          <label>Deskripsi kegiatan</label><textarea name="description" rows="4" placeholder="Ceritakan konsep dan tujuan kegiatan..."></textarea>
+          <button class="btn btn-primary btn-full" type="submit">Kirim pengajuan <span>→</span></button><div id="organizerMessage" class="form-message"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="subpage hidden" id="adminPage">
+      <button class="back-link" onclick="showPage('home')">← Kembali ke beranda</button>
+      <div class="admin-shell">
+        <div class="admin-heading"><div><div class="eyebrow">WEBIHUB CONTROL CENTER</div><h1>Admin dashboard</h1><p>Kelola kegiatan, peserta, dan pengajuan penyelenggara.</p></div><span class="admin-chip">ADMIN AREA</span></div>
+        <div class="login-card" id="adminLoginBox"><h2>Masuk sebagai admin</h2><p>Masukkan PIN admin untuk melihat data WebiHub.</p><form onsubmit="loginAdmin(event)"><input id="adminPin" type="password" placeholder="Masukkan PIN admin" required><button class="btn btn-primary" type="submit">Masuk →</button></form><div id="adminLoginMessage" class="form-message"></div></div>
+        <div id="adminDashboard" class="hidden">
+          <div class="dashboard-stats" id="dashboardStats"></div>
+          <div class="admin-panel"><div class="panel-heading"><div><h2>Data peserta webinar</h2><p>Pilih kegiatan untuk melihat daftar pesertanya.</p></div><select id="adminEventSelect" onchange="renderAdminParticipants()"></select></div><div class="table-wrap"><table><thead><tr><th>Nama peserta</th><th>Email</th><th>WhatsApp</th><th>Institusi</th><th>Waktu daftar</th></tr></thead><tbody id="participantTable"></tbody></table></div></div>
+          <div class="admin-panel"><div class="panel-heading"><div><h2>Pengajuan penyelenggara</h2><p>Daftar permohonan kegiatan yang masuk.</p></div></div><div class="table-wrap"><table><thead><tr><th>Nama penyelenggara</th><th>Kegiatan</th><th>Kategori</th><th>Email</th><th>Tanggal rencana</th></tr></thead><tbody id="requestTable"></tbody></table></div></div>
+          <button class="text-button" onclick="logoutAdmin()">Keluar dari dashboard</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="modal hidden" id="registerModal" onclick="if(event.target===this) closeRegister()">
+      <form class="modal-card" id="registerForm" onsubmit="submitRegistration(event)">
+        <button type="button" class="modal-close" onclick="closeRegister()">×</button>
+        <div class="eyebrow">AMANKAN TEMPATMU</div><h2>Daftar webinar</h2><p id="modalEventTitle" class="form-subtitle"></p>
+        <input type="hidden" name="webinarId" id="modalWebinarId">
+        <label>Nama lengkap *</label><input name="name" required placeholder="Nama sesuai identitas">
+        <label>Email *</label><input name="email" type="email" required placeholder="nama@email.com">
+        <label>Nomor WhatsApp *</label><input name="phone" required placeholder="08xxxxxxxxxx">
+        <label>Institusi / kampus (opsional)</label><input name="institution" placeholder="Nama institusi">
+        <button class="btn btn-primary btn-full" type="submit">Konfirmasi pendaftaran →</button><div id="registerMessage" class="form-message"></div>
+      </form>
+    </div>
+
+    <footer class="site-footer"><a class="brand footer-brand" href="#"><span class="brand-mark">W</span><span>Webi<span class="brand-accent">Hub</span></span></a><p>Learn something new. Connect with everyone. Grow together.</p><span>© 2026 WebiHub. Academic project prototype.</span></footer>
+    <script src="script.js"></script>
+  </body>
+</html>

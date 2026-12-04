@@ -1,0 +1,22 @@
+WEBIHUB - FILE SUDAH TERHUBUNG
+
+A. PREVIEW DI CHROME (tampilan)
+1. Ekstrak folder ZIP.
+2. Buka index.html dengan Chrome.
+3. styles.css dan script.js sudah terhubung otomatis.
+4. Mode Chrome lokal hanya untuk melihat tampilan dan mencoba alur formulir.
+   Data tidak disimpan ke Google Spreadsheet dalam mode lokal.
+
+B. VERSI DENGAN BACKEND GOOGLE SPREADSHEET
+1. Buka https://script.google.com/ dan buat project.
+2. Upload/salin file di folder Google-Apps-Script ke project Apps Script.
+3. Jalankan initializeWebiHub() satu kali dan izinkan akses.
+4. Deploy > New deployment > Web app.
+5. Execute as: Me. Atur akses sesuai kebutuhan pengujian.
+6. Buka URL Web App hasil deployment. Gunakan URL ini untuk fitur backend.
+7. Ganti PIN demo admin 123456 sebelum penggunaan selain pengujian.
+
+PENTING:
+Jangan membuka Index.html di folder Google-Apps-Script langsung dari Chrome.
+File itu adalah template Google Apps Script. Untuk Chrome lokal gunakan index.html
+yang berada di folder utama. Untuk penyimpanan spreadsheet, gunakan URL Web App.
