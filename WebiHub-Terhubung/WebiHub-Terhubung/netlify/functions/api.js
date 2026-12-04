@@ -7,6 +7,7 @@ exports.handler = async (event) => {
     "Content-Type": "application/json"
   };
 
+  // Menangani preflight request
   if (event.httpMethod === "OPTIONS") {
     return {
       statusCode: 204,
@@ -15,6 +16,7 @@ exports.handler = async (event) => {
     };
   }
 
+  // Hanya menerima POST
   if (event.httpMethod !== "POST") {
     return {
       statusCode: 405,
@@ -27,48 +29,59 @@ exports.handler = async (event) => {
   }
 
   try {
-    const response = await fetch(
-      process.env.APPS_SCRIPT_URL,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "text/plain;charset=utf-8"
-        },
-        body: event.body,
-        redirect: "follow"
-      }
-    );
+    // Memastikan URL Apps Script tersedia
+    const appsScriptUrl = process.env.APPS_SCRIPT_URL;
 
- const result = await response.text();
-const contentType = response.headers.get("content-type") || "";
+    if (!appsScriptUrl) {
+      throw new Error("APPS_SCRIPT_URL belum diatur di Netlify.");
+    }
 
-if (!contentType.includes("json")) {
-  return {
-    statusCode: 502,
-    headers,
-    body: JSON.stringify({
-      ok: false,
-      error: "Google Apps Script tidak mengembalikan JSON.",
-      upstreamStatus: response.status,
-      contentType: contentType,
-      finalUrl: response.url,
-      preview: result.substring(0, 500)
-    })
-  };
-}
+    // Mengirim permintaan ke Google Apps Script
+    const response = await fetch(appsScriptUrl, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: event.body,
+      redirect: "follow"
+    });
 
-return {
-  statusCode: 200,
-  headers,
-  body: result
-};
+    // Membaca respons dari Google Apps Script
+    const result = await response.text();
+    const contentType =
+      response.headers.get("content-type") || "";
+
+    // Memeriksa apakah respons berupa JSON
+    if (!contentType.includes("json")) {
+      return {
+        statusCode: 502,
+        headers,
+        body: JSON.stringify({
+          ok: false,
+          error:
+            "Google Apps Script tidak mengembalikan JSON. " +
+            "Status: " + response.status +
+            " | Content-Type: " + contentType +
+            " | URL: " + response.url +
+            " | Preview: " + result.substring(0, 500)
+        })
+      };
+    }
+
+    // Mengembalikan JSON ke website
+    return {
+      statusCode: 200,
+      headers,
+      body: result
+    };
+
   } catch (error) {
     return {
       statusCode: 500,
       headers,
       body: JSON.stringify({
         ok: false,
-        error: error.message
+        error: error.message || "Terjadi kesalahan pada server."
       })
     };
   }
