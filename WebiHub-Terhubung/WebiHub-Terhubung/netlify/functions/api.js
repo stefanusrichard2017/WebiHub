@@ -39,14 +39,29 @@ exports.handler = async (event) => {
       }
     );
 
-    const result = await response.text();
+ const result = await response.text();
+const contentType = response.headers.get("content-type") || "";
 
-    return {
-      statusCode: 200,
-      headers,
-      body: result
-    };
+if (!contentType.includes("json")) {
+  return {
+    statusCode: 502,
+    headers,
+    body: JSON.stringify({
+      ok: false,
+      error: "Google Apps Script tidak mengembalikan JSON.",
+      upstreamStatus: response.status,
+      contentType: contentType,
+      finalUrl: response.url,
+      preview: result.substring(0, 500)
+    })
+  };
+}
 
+return {
+  statusCode: 200,
+  headers,
+  body: result
+};
   } catch (error) {
     return {
       statusCode: 500,
